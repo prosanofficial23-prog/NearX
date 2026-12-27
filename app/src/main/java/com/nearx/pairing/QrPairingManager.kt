@@ -2,7 +2,6 @@ package com.nearx.pairing
 
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.util.Base64
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -10,6 +9,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.security.SecureRandom
+import java.util.Base64
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -51,7 +51,7 @@ class QrPairingManager @Inject constructor() {
         nowMs: Long = System.currentTimeMillis()
     ): QrPairingPayload {
         val randomBytes = ByteArray(18).also { secureRandom.nextBytes(it) }
-        val token = Base64.encodeToString(randomBytes, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+        val token = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes)
         return QrPairingPayload(
             peerId = peerId,
             displayName = displayName.take(40),

@@ -1,11 +1,16 @@
-name: Build & Release NearX Debug APK
+name: Build and Release NearX Debug APK
 
 on:
   push:
-    branches: [ main, master ]
-    tags: [ 'v*' ]
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -51,16 +56,17 @@ jobs:
 
       - name: Publish APK to GitHub Releases
         if: github.event_name != 'pull_request'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('build-{0}', github.run_number) }}
-          name: NearX Debug APK (${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('Build #{0}', github.run_number) }})
-          body: |
-            Automated offline-ready debug APK build for NearX (Bluetooth-only peer-to-peer messenger).
-            - Install on two physical Android devices (API 26+)
-            - Enable Airplane Mode + Bluetooth ON to test offline discovery, RFCOMM chat, QR pairing, and SHA-256 verified transfers.
-          files: app/build/outputs/apk/debug/app-debug.apk
-          draft: false
-          prerelease: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+            TITLE="NearX Debug APK ($TAG)"
+          else
+            TAG="build-${GITHUB_RUN_NUMBER}"
+            TITLE="NearX Debug APK (Build ${GITHUB_RUN_NUMBER})"
+          fi
+          gh release create "$TAG" app/build/outputs/apk/debug/app-debug.apk \
+            --title "$TITLE" \
+            --notes "Automated offline-ready debug APK build for NearX (Bluetooth-only peer-to-peer messenger). Install on two physical Android devices (API 26+) with Airplane Mode ON and Bluetooth ON." \
+            --latest

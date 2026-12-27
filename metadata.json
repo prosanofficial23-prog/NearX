@@ -1,0 +1,6 @@
+{
+  "name": "NearX — Offline Bluetooth Messenger",
+  "description": "Complete production-ready offline peer-to-peer Bluetooth Android messenger (Kotlin, Jetpack Compose, Material 3, BLE discovery, RFCOMM transport) with interactive web preview, protocol inspector, and source explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

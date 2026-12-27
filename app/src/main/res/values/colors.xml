@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nearx_black">#000000</color>
+    <color name="nearx_surface_dark">#0E1014</color>
+    <color name="nearx_violet">#7C5CFF</color>
+    <color name="nearx_white">#FFFFFF</color>
+</resources>
